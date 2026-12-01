@@ -34,11 +34,12 @@ export function Blocks({ blocks, projects = [], settings = {} }: { blocks?: any[
   )
 }
 
-function Img({ src, alt, data, field }: { src?: string | null; alt?: string | null; data: any; field: string }) {
+function Img({ src, alt, data, field, shape }: { src?: string | null; alt?: string | null; data: any; field: string; shape?: string | null }) {
+  const cls = `shape-${shape || 'original'}`
   return src ? (
-    <img src={src} alt={alt || ''} data-tina-field={tinaField(data, field)} />
+    <img className={cls} src={src} alt={alt || ''} data-tina-field={tinaField(data, field)} />
   ) : (
-    <div className="ph" data-tina-field={tinaField(data, field)} aria-hidden="true" />
+    <div className={`ph ${cls}`} data-tina-field={tinaField(data, field)} aria-hidden="true" />
   )
 }
 
@@ -73,26 +74,27 @@ function Block({ block: b, projects, settings }: { block: any } & Ctx) {
 
     case 'Image':
       return (
-        <figure className={`figure ${b.width || 'standard'}`}>
-          <Img src={b.src} alt={b.alt} data={b} field="src" />
+        <figure className={`figure img-${b.width || 'standard'} align-${b.align || 'left'}`}>
+          <Img src={b.src} alt={b.alt} data={b} field="src" shape={b.shape} />
           {b.caption ? <figcaption className="caption" data-tina-field={tinaField(b, 'caption')}>{b.caption}</figcaption> : null}
         </figure>
       )
 
     case 'TextImage':
       return (
-        <div className={`text-image ${b.side === 'left' ? 'img-left' : ''}`}>
+        <div className={`text-image share-${b.imageShare || 'half'} ${b.side === 'left' ? 'img-left' : ''}`}>
           <div className="rich" data-tina-field={tinaField(b, 'body')}>
             <TinaMarkdown content={b.body} />
           </div>
           <figure className="figure">
-            <Img src={b.src} alt={b.alt} data={b} field="src" />
+            <Img src={b.src} alt={b.alt} data={b} field="src" shape={b.shape} />
             {b.caption ? <figcaption className="caption" data-tina-field={tinaField(b, 'caption')}>{b.caption}</figcaption> : null}
           </figure>
         </div>
       )
 
-    case 'Gallery':
+    case 'Gallery': {
+      const mixed = b.layout === 'mixed'
       return (
         <section>
           {b.title ? (
@@ -100,16 +102,21 @@ function Block({ block: b, projects, settings }: { block: any } & Ctx) {
               {b.title}
             </h2>
           ) : null}
-          <div className={b.columns === '3' ? 'grid3' : 'grid2'}>
+          <div className={mixed ? 'gallery mixed' : `gallery cols-${b.columns || '2'}`}>
             {(b.items || []).map((item: any, i: number) => (
-              <figure className="figure gallery-item" key={i} data-tina-field={tinaField(item)}>
-                <Img src={item?.src} alt={item?.alt} data={item} field="src" />
+              <figure
+                className={`figure gallery-item ${mixed ? `span-${item?.size || '6'}` : ''}`}
+                key={i}
+                data-tina-field={tinaField(item)}
+              >
+                <Img src={item?.src} alt={item?.alt} data={item} field="src" shape={mixed ? item?.shape || 'original' : b.shape || 'fit'} />
                 {item?.caption ? <figcaption className="caption">{item.caption}</figcaption> : null}
               </figure>
             ))}
           </div>
         </section>
       )
+    }
 
     case 'Steps':
       return (

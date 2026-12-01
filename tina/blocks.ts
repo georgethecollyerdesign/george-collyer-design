@@ -14,6 +14,61 @@ const widthField = {
   ],
 }
 
+// Preset sizes keep every image lined up with the rest of the page.
+const imageSizeField = {
+  type: 'string' as const,
+  name: 'width',
+  label: 'Size',
+  options: [
+    { label: '1 · Extra small (a quarter of the page)', value: 'xsmall' },
+    { label: '2 · Small (a third)', value: 'small' },
+    { label: '3 · Medium (half)', value: 'narrow' },
+    { label: '4 · Large (two thirds)', value: 'twoThirds' },
+    { label: '5 · Extra large (three quarters)', value: 'large' },
+    { label: '6 · Page width', value: 'standard' },
+    { label: '7 · Edge to edge', value: 'full' },
+  ],
+}
+
+// Sizes for individual images inside a grid, as a share of the page width.
+const gridItemSizeField = {
+  type: 'string' as const,
+  name: 'size',
+  label: 'Size in the grid',
+  options: [
+    { label: 'A quarter', value: '3' },
+    { label: 'A third', value: '4' },
+    { label: 'Half', value: '6' },
+    { label: 'Two thirds', value: '8' },
+    { label: 'Three quarters', value: '9' },
+    { label: 'Full width', value: '12' },
+  ],
+}
+
+const alignField = {
+  type: 'string' as const,
+  name: 'align',
+  label: 'Position (for smaller sizes)',
+  options: [
+    { label: 'Left', value: 'left' },
+    { label: 'Centre', value: 'center' },
+    { label: 'Right', value: 'right' },
+  ],
+}
+
+const shapeField = {
+  type: 'string' as const,
+  name: 'shape',
+  label: 'Shape',
+  options: [
+    { label: 'As uploaded (no cropping)', value: 'original' },
+    { label: 'Landscape', value: 'landscape' },
+    { label: 'Wide', value: 'wide' },
+    { label: 'Portrait', value: 'portrait' },
+    { label: 'Square', value: 'square' },
+  ],
+}
+
 export const headingBlock: Template = {
   name: 'heading',
   label: 'Heading',
@@ -64,22 +119,35 @@ export const labelledTextBlock: Template = {
 export const imageBlock: Template = {
   name: 'image',
   label: 'Image',
-  ui: { defaultItem: { width: 'standard' } },
+  ui: { defaultItem: { width: 'standard', align: 'left', shape: 'original' } },
   fields: [
     { type: 'image', name: 'src', label: 'Image' },
     { type: 'string', name: 'alt', label: 'Description (for screen readers and Google)' },
     { type: 'string', name: 'caption', label: 'Caption' },
-    widthField,
+    imageSizeField,
+    alignField,
+    shapeField,
   ],
 }
 
 export const textImageBlock: Template = {
   name: 'textImage',
   label: 'Text beside image',
-  ui: { defaultItem: { side: 'right' } },
+  ui: { defaultItem: { side: 'right', imageShare: 'half', shape: 'original' } },
   fields: [
     { type: 'rich-text', name: 'body', label: 'Text' },
     { type: 'image', name: 'src', label: 'Image' },
+    {
+      type: 'string',
+      name: 'imageShare',
+      label: 'Image size',
+      options: [
+        { label: 'Smaller (a third)', value: 'third' },
+        { label: 'Half', value: 'half' },
+        { label: 'Larger (two thirds)', value: 'twoThirds' },
+      ],
+    },
+    shapeField,
     { type: 'string', name: 'alt', label: 'Image description' },
     { type: 'string', name: 'caption', label: 'Caption' },
     {
@@ -97,16 +165,40 @@ export const textImageBlock: Template = {
 export const galleryBlock: Template = {
   name: 'gallery',
   label: 'Drawings / image grid',
-  ui: { defaultItem: { columns: '2' } },
+  ui: { defaultItem: { layout: 'uniform', columns: '2', shape: 'fit' } },
   fields: [
     { type: 'string', name: 'title', label: 'Title (optional)' },
     {
       type: 'string',
-      name: 'columns',
-      label: 'Columns',
+      name: 'layout',
+      label: 'Layout',
       options: [
+        { label: 'Uniform (every image the same size)', value: 'uniform' },
+        { label: 'Mixed (set each image\'s size and shape below)', value: 'mixed' },
+      ],
+    },
+    {
+      type: 'string',
+      name: 'columns',
+      label: 'Columns, for a uniform grid (more columns = smaller images)',
+      options: [
+        { label: 'One', value: '1' },
         { label: 'Two', value: '2' },
         { label: 'Three', value: '3' },
+        { label: 'Four', value: '4' },
+      ],
+    },
+    {
+      type: 'string',
+      name: 'shape',
+      label: 'Shape, for a uniform grid',
+      options: [
+        { label: 'Fit (whole image shown, lined up in equal boxes — best for drawings)', value: 'fit' },
+        { label: 'As uploaded (no cropping)', value: 'original' },
+        { label: 'Landscape', value: 'landscape' },
+        { label: 'Wide', value: 'wide' },
+        { label: 'Portrait', value: 'portrait' },
+        { label: 'Square', value: 'square' },
       ],
     },
     {
@@ -114,11 +206,16 @@ export const galleryBlock: Template = {
       name: 'items',
       label: 'Images',
       list: true,
-      ui: { itemProps: (item: any) => ({ label: item?.caption || 'Image' }) },
+      ui: {
+        itemProps: (item: any) => ({ label: item?.caption || 'Image' }),
+        defaultItem: { size: '6', shape: 'original' },
+      },
       fields: [
         { type: 'image', name: 'src', label: 'Image' },
         { type: 'string', name: 'alt', label: 'Image description' },
         { type: 'string', name: 'caption', label: 'Caption' },
+        { ...gridItemSizeField, label: 'Size (mixed layout only)' },
+        { ...shapeField, label: 'Shape (mixed layout only)' },
       ],
     },
   ],
