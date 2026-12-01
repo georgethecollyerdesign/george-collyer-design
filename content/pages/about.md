@@ -1,11 +1,12 @@
 ---
 title: About — George Collyer Design
-description: About George Collyer, architectural designer in Thames Ditton.
+description: 'About George Collyer, architectural designer in Thames Ditton.'
 blocks:
-  - _template: textImage
-    side: left
-    body: |
-      [A line about your approach.]
+  - body: |
+      \[A line about your approach and a little hello world.]
 
-      [Your background and why you set up the practice.]
+      \[Your background and why you set up the practice.]
+    side: left
+    _template: textImage
 ---
+
