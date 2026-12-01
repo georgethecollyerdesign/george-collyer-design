@@ -3,9 +3,12 @@ title: About — George Collyer Design
 description: 'About George Collyer, architectural designer in Thames Ditton.'
 blocks:
   - body: |
-      \[A line about your approach.]
+      George Collyer Design is a small practice based in Thames Ditton, working on homes across Elmbridge.
 
-      \[Your background and why you set up the practice.]
+      The focus is the everyday house, and how thoughtful changes can make it work better for the people living in it. Most projects extend or rework existing homes, aiming to add something new without losing what was good about the original. Planning is considered from the very first sketch rather than left until the end.
+
+      Every project is led by George personally, from the first visit through to the planning decision.
+    src: /uploads/IMG_4819.JPEG
     side: left
     _template: textImage
 ---
