@@ -111,3 +111,13 @@ img { display: block; max-width: 100%; height: auto; }
   .meta dt, .meta dd { grid-row: auto; }
   .block + .block { margin-top: 40px; }
 }
+
+/* Under construction holding page (switched on in Site settings) */
+.holding { position: fixed; inset: 0; z-index: 1000; background: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: 36px var(--gutter) 40px; }
+.holding .brand { align-self: flex-start; }
+.holding-body { max-width: 640px; }
+.holding-body p { margin: 0 0 16px; font-family: var(--serif); font-size: clamp(26px, 3.2vw, 40px); line-height: 1.2; letter-spacing: -0.01em; }
+.holding-body a { font-size: 15px; color: var(--muted); }
+.holding-foot { font-size: 12px; color: var(--faint); }
+html.uc-on:not(.uc-off) body { overflow: hidden; }
+html.uc-off .holding { display: none; }

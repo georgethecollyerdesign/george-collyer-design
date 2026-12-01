@@ -74,6 +74,17 @@ export default defineConfig({
         format: 'json',
         ui: { global: true, allowedActions: { create: false, delete: false } },
         fields: [
+          {
+            type: 'boolean',
+            name: 'underConstruction',
+            label: 'Under construction (visitors see a holding page; you still see the real site in the editor)',
+          },
+          {
+            type: 'string',
+            name: 'constructionMessage',
+            label: 'Holding page message',
+            ui: { component: 'textarea' },
+          },
           { type: 'string', name: 'email', label: 'Email address' },
           { type: 'string', name: 'phone', label: 'Phone number' },
           { type: 'string', name: 'footerLine', label: 'Footer line' },

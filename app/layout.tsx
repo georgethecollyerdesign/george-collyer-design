@@ -3,16 +3,26 @@ import './globals.css'
 import Nav from '@/components/Nav'
 import { getSettings } from '@/lib/data'
 
-export const metadata: Metadata = {
-  title: 'George Collyer Design',
-  description: 'Architectural design and planning for homes in Thames Ditton and across Elmbridge.',
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings()
+  return {
+    title: 'George Collyer Design',
+    description: 'Architectural design and planning for homes in Thames Ditton and across Elmbridge.',
+    // Keep the site out of Google while it's under construction.
+    robots: settings.underConstruction ? { index: false, follow: false } : undefined,
+  }
 }
+
+// Shows the real site inside the editor, or to anyone who has opened the site once with ?preview on the end.
+// ?nopreview switches that back off.
+const previewScript = `(function(){try{var p=new URLSearchParams(location.search);if(p.has('preview'))localStorage.setItem('gcd-preview','1');if(p.has('nopreview'))localStorage.removeItem('gcd-preview');if(window.self!==window.top||localStorage.getItem('gcd-preview')==='1'){document.documentElement.classList.add('uc-off')}}catch(e){}})();`
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings()
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" className={settings.underConstruction ? 'uc-on' : undefined} suppressHydrationWarning>
       <head>
+        {settings.underConstruction ? <script dangerouslySetInnerHTML={{ __html: previewScript }} /> : null}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
@@ -21,6 +31,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
       </head>
       <body>
+        {settings.underConstruction ? (
+          <section className="holding" aria-label="Under construction">
+            <a className="brand" href="/">George Collyer Design</a>
+            <div className="holding-body">
+              <p>{settings.constructionMessage || 'New website coming soon.'}</p>
+              {settings.email ? <a href={`mailto:${settings.email}`}>{settings.email}</a> : null}
+            </div>
+            <div className="holding-foot">{settings.footerLine || 'George Collyer, trading as George Collyer Design · Thames Ditton, Surrey'}</div>
+          </section>
+        ) : null}
         <div className="site">
           <div className="wrap">
             <header className="header">
