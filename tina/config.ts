@@ -1,0 +1,85 @@
+import { defineConfig } from 'tinacms'
+import { allBlocks } from './blocks'
+
+const blocksField = {
+  type: 'object' as const,
+  list: true,
+  name: 'blocks',
+  label: 'Page sections',
+  templates: allBlocks,
+}
+
+export default defineConfig({
+  clientId: process.env.NEXT_PUBLIC_TINA_CLIENT_ID || '',
+  token: process.env.TINA_TOKEN || '',
+  branch:
+    process.env.NEXT_PUBLIC_TINA_BRANCH ||
+    process.env.CF_PAGES_BRANCH || // set automatically by Cloudflare Pages
+    process.env.HEAD ||
+    'main',
+  build: { publicFolder: 'public', outputFolder: 'admin' },
+  media: { tina: { publicFolder: 'public', mediaRoot: 'uploads' } },
+  schema: {
+    collections: [
+      {
+        name: 'page',
+        label: 'Pages',
+        path: 'content/pages',
+        format: 'md',
+        ui: {
+          router: ({ document }) =>
+            document._sys.filename === 'home' ? '/' : `/${document._sys.filename}/`,
+        },
+        fields: [
+          { type: 'string', name: 'title', label: 'Page title (shown in the browser tab and Google)', required: true, isTitle: true },
+          { type: 'string', name: 'description', label: 'Short description for Google', ui: { component: 'textarea' } },
+          blocksField,
+        ],
+      },
+      {
+        name: 'project',
+        label: 'Projects',
+        path: 'content/projects',
+        format: 'md',
+        ui: {
+          router: ({ document }) => `/projects/${document._sys.filename}/`,
+          filename: {
+            slugify: (values: any) =>
+              (values?.title || 'new-project').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+          },
+        },
+        defaultItem: () => ({ status: 'Planning submitted', order: 10 }),
+        fields: [
+          { type: 'string', name: 'title', label: 'Project name', required: true, isTitle: true },
+          { type: 'string', name: 'projectType', label: 'Type (e.g. Rear extension)' },
+          { type: 'string', name: 'location', label: 'Location (e.g. Thames Ditton)' },
+          {
+            type: 'string',
+            name: 'status',
+            label: 'Status',
+            options: ['Planning submitted', 'Planning approved', 'On site', 'Completed', 'Concept'],
+          },
+          { type: 'string', name: 'year', label: 'Year' },
+          { type: 'image', name: 'thumbnail', label: 'Thumbnail (shown in the project grid)' },
+          { type: 'image', name: 'hero', label: 'Main image at the top of the project page' },
+          { type: 'number', name: 'order', label: 'Position in the grid (1 = first)' },
+          { type: 'string', name: 'description', label: 'Short description for Google', ui: { component: 'textarea' } },
+          blocksField,
+        ],
+      },
+      {
+        name: 'settings',
+        label: 'Site settings',
+        path: 'content/settings',
+        format: 'json',
+        ui: { global: true, allowedActions: { create: false, delete: false } },
+        fields: [
+          { type: 'string', name: 'email', label: 'Email address' },
+          { type: 'string', name: 'phone', label: 'Phone number' },
+          { type: 'string', name: 'footerLine', label: 'Footer line' },
+          { type: 'string', name: 'instagram', label: 'Instagram link (optional)' },
+        ],
+      },
+    ],
+  },
+})
