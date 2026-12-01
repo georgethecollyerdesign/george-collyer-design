@@ -1,1 +1,9 @@
-
+{
+  // Tells Cloudflare where the finished site is. No code runs here: it just serves the files.
+  "name": "george-collyer-design",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
