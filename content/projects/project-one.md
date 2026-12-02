@@ -15,7 +15,7 @@ blocks:
     width: narrow
     _template: text
   - body: |
-      The extension spans the full length of the house, with larger windows in the kitchen space to allow the space to extend out over the garden. The central window follows the dimensions of the corridor, allowing a framed view of the garden from the moment of passing through the front door. 
+      The extension spans the full length of the house, with larger windows in the kitchen space to allow the space to extend out over the garden. The central window follows the dimensions of the corridor, allowing a framed view of the garden from the moment of passing through the front door.
 
       The raised ceiling, the larger windows and heritage door open the space up, encouraging time spent within it. The materials were chosen to be sympathetic to the existing building, whilst letting the extension exist as a modern space within its context.
     style: body
@@ -25,7 +25,9 @@ blocks:
     columns: '2'
     items:
       - caption: '[Drawing title]'
-      - caption: '[Drawing title]'
+      - src: /uploads/Proposed-Rear-Elevation-1to50.png
+        caption: Rear Proposed Elevation
+        shape: wide
     _template: gallery
 ---
 
