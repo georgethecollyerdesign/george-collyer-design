@@ -17,10 +17,10 @@ blocks:
     _template: spacer
   - label: How it works
     items:
-      - title: '[Step one]'
-        text: '[A line about this step.]'
-      - title: '[Step two]'
-        text: '[A line about this step.]'
+      - title: 'Initial Consultation '
+        text: 'An in-person conversation to view the property and discuss the project, followed by a fee proposal document.'
+      - title: 'Measured Survey: '
+        text: measuring of the existing building and production of a set of existing drawings
       - title: '[Step three]'
         text: '[A line about this step.]'
       - title: '[Step four]'
