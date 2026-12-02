@@ -9,9 +9,11 @@ blocks:
     _template: text
   - label: Contact Us.
     body: |
-      [george.collyer@outlook.com](mailto:george.collyer@outlook.com)
+      Email: george.collyer\@outlook.com
+
+      Phone: +44 7494 314 643
     _template: labelledText
-  - title: Contact Us.
+  - title: Socials.
     layout: row
     items:
       - label: Email
