@@ -27,7 +27,7 @@ blocks:
       - caption: '[Drawing title]'
       - src: /uploads/Proposed-Rear-Elevation-1to50.png
         caption: Rear Proposed Elevation
-        shape: wide
+        shape: original
     _template: gallery
 ---
 
