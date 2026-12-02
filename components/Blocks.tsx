@@ -63,12 +63,24 @@ export function ProjectCardView({ p, fields }: { p: ProjectCard; fields?: any })
   )
 }
 
-function Img({ src, alt, data, field, shape }: { src?: string | null; alt?: string | null; data: any; field: string; shape?: string | null }) {
-  const cls = `shape-${shape || 'original'}`
-  return src ? (
-    <img className={cls} src={src} alt={alt || ''} data-tina-field={tinaField(data, field)} />
-  ) : (
-    <div className={`ph ${cls}`} data-tina-field={tinaField(data, field)} aria-hidden="true" />
+// An image inside a frame of the chosen shape, cropped around the chosen point and zoomed if asked.
+function Img({
+  src, alt, data, field, shape, focus, zoom,
+}: { src?: string | null; alt?: string | null; data: any; field: string; shape?: string | null; focus?: string | null; zoom?: string | number | null }) {
+  const z = parseFloat(String(zoom ?? '1')) || 1
+  const pos = focus || '50% 50%'
+  return (
+    <div className={`frame shape-${shape || 'original'}`} data-tina-field={tinaField(data, field)}>
+      {src ? (
+        <img
+          src={src}
+          alt={alt || ''}
+          style={{ objectPosition: pos, transform: z !== 1 ? `scale(${z})` : undefined, transformOrigin: pos }}
+        />
+      ) : (
+        <div className="ph" aria-hidden="true" />
+      )}
+    </div>
   )
 }
 
@@ -104,7 +116,7 @@ function Block({ block: b, projects, settings }: { block: any } & Ctx) {
     case 'Image':
       return (
         <figure className={`figure img-${b.width || 'standard'} align-${b.align || 'left'}`}>
-          <Img src={b.src} alt={b.alt} data={b} field="src" shape={b.shape} />
+          <Img src={b.src} alt={b.alt} data={b} field="src" shape={b.shape} focus={b.focus} zoom={b.zoom} />
           {b.caption ? <figcaption className="caption" data-tina-field={tinaField(b, 'caption')}>{b.caption}</figcaption> : null}
         </figure>
       )
@@ -116,14 +128,15 @@ function Block({ block: b, projects, settings }: { block: any } & Ctx) {
             <TinaMarkdown content={b.body} />
           </div>
           <figure className="figure">
-            <Img src={b.src} alt={b.alt} data={b} field="src" shape={b.shape} />
+            <Img src={b.src} alt={b.alt} data={b} field="src" shape={b.shape} focus={b.focus} zoom={b.zoom} />
             {b.caption ? <figcaption className="caption" data-tina-field={tinaField(b, 'caption')}>{b.caption}</figcaption> : null}
           </figure>
         </div>
       )
 
     case 'Gallery': {
-      const mixed = b.layout === 'mixed'
+      const perRow = parseInt(b.columns || '2', 10) || 2
+      const defaultSpan = String(Math.round(12 / perRow))
       return (
         <section>
           {b.title ? (
@@ -131,17 +144,17 @@ function Block({ block: b, projects, settings }: { block: any } & Ctx) {
               {b.title}
             </h2>
           ) : null}
-          <div className={mixed ? 'gallery mixed' : `gallery cols-${b.columns || '2'}`}>
-            {(b.items || []).map((item: any, i: number) => (
-              <figure
-                className={`figure gallery-item ${mixed ? `span-${item?.size || '6'}` : ''}`}
-                key={i}
-                data-tina-field={tinaField(item)}
-              >
-                <Img src={item?.src} alt={item?.alt} data={item} field="src" shape={mixed ? item?.shape || 'original' : b.shape || 'fit'} />
-                {item?.caption ? <figcaption className="caption">{item.caption}</figcaption> : null}
-              </figure>
-            ))}
+          <div className="gallery">
+            {(b.items || []).map((item: any, i: number) => {
+              const span = item?.size && item.size !== 'default' ? item.size : defaultSpan
+              const shape = item?.shape && item.shape !== 'default' ? item.shape : b.shape || 'fit'
+              return (
+                <figure className={`figure gallery-item span-${span}`} key={i} data-tina-field={tinaField(item)}>
+                  <Img src={item?.src} alt={item?.alt} data={item} field="src" shape={shape} focus={item?.focus} zoom={item?.zoom} />
+                  {item?.caption ? <figcaption className="caption">{item.caption}</figcaption> : null}
+                </figure>
+              )
+            })}
           </div>
         </section>
       )

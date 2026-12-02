@@ -1,4 +1,5 @@
 import type { Template } from 'tinacms'
+import { CropPicker } from './cropPicker'
 
 // Every block a page or project can be built from.
 // The look of each block is fixed in code; these are only the things you can fill in or choose.
@@ -56,16 +57,42 @@ const alignField = {
   ],
 }
 
+const SHAPES = [
+  { label: 'As uploaded (no cropping)', value: 'original' },
+  { label: 'Square (1:1)', value: 'square' },
+  { label: 'Landscape (4:3)', value: 'standard' },
+  { label: 'Landscape (3:2)', value: 'landscape' },
+  { label: 'Widescreen (16:9)', value: 'widescreen' },
+  { label: 'Panoramic (2:1)', value: 'wide' },
+  { label: 'Portrait (4:5)', value: 'portrait' },
+  { label: 'Tall portrait (2:3)', value: 'tall' },
+]
+
 const shapeField = {
   type: 'string' as const,
   name: 'shape',
   label: 'Shape',
+  options: SHAPES,
+}
+
+// Click-to-choose crop centre, and how far to zoom in. Used on single images and grid images.
+const focusField = {
+  type: 'string' as const,
+  name: 'focus',
+  label: 'Crop position',
+  ui: { component: CropPicker as any },
+}
+
+const zoomField = {
+  type: 'string' as const,
+  name: 'zoom',
+  label: 'Zoom',
   options: [
-    { label: 'As uploaded (no cropping)', value: 'original' },
-    { label: 'Landscape', value: 'landscape' },
-    { label: 'Wide', value: 'wide' },
-    { label: 'Portrait', value: 'portrait' },
-    { label: 'Square', value: 'square' },
+    { label: 'None', value: '1' },
+    { label: 'A little (1.25×)', value: '1.25' },
+    { label: 'More (1.5×)', value: '1.5' },
+    { label: 'Close (2×)', value: '2' },
+    { label: 'Very close (2.5×)', value: '2.5' },
   ],
 }
 
@@ -127,6 +154,8 @@ export const imageBlock: Template = {
     imageSizeField,
     alignField,
     shapeField,
+    focusField,
+    zoomField,
   ],
 }
 
@@ -148,6 +177,8 @@ export const textImageBlock: Template = {
       ],
     },
     shapeField,
+    focusField,
+    zoomField,
     { type: 'string', name: 'alt', label: 'Image description' },
     { type: 'string', name: 'caption', label: 'Caption' },
     {
@@ -165,22 +196,15 @@ export const textImageBlock: Template = {
 export const galleryBlock: Template = {
   name: 'gallery',
   label: 'Drawings / image grid',
-  ui: { defaultItem: { layout: 'uniform', columns: '2', shape: 'fit' } },
+  ui: { defaultItem: { columns: '2', shape: 'fit' } },
   fields: [
     { type: 'string', name: 'title', label: 'Title (optional)' },
-    {
-      type: 'string',
-      name: 'layout',
-      label: 'Layout',
-      options: [
-        { label: 'Uniform (every image the same size)', value: 'uniform' },
-        { label: 'Mixed (set each image\'s size and shape below)', value: 'mixed' },
-      ],
-    },
+    // Older setting kept so existing grids still load; sizes now always apply.
+    { type: 'string', name: 'layout', label: 'Layout', ui: { component: () => null } },
     {
       type: 'string',
       name: 'columns',
-      label: 'Columns, for a uniform grid (more columns = smaller images)',
+      label: 'Default size: images per row (each image can override this below)',
       options: [
         { label: 'One', value: '1' },
         { label: 'Two', value: '2' },
@@ -191,15 +215,8 @@ export const galleryBlock: Template = {
     {
       type: 'string',
       name: 'shape',
-      label: 'Shape, for a uniform grid',
-      options: [
-        { label: 'Fit (whole image shown, lined up in equal boxes — best for drawings)', value: 'fit' },
-        { label: 'As uploaded (no cropping)', value: 'original' },
-        { label: 'Landscape', value: 'landscape' },
-        { label: 'Wide', value: 'wide' },
-        { label: 'Portrait', value: 'portrait' },
-        { label: 'Square', value: 'square' },
-      ],
+      label: 'Default shape (each image can override this below)',
+      options: [{ label: 'Fit (whole image shown in equal boxes — best for drawings)', value: 'fit' }, ...SHAPES],
     },
     {
       type: 'object',
@@ -208,14 +225,38 @@ export const galleryBlock: Template = {
       list: true,
       ui: {
         itemProps: (item: any) => ({ label: item?.caption || 'Image' }),
-        defaultItem: { size: '6', shape: 'original' },
+        defaultItem: { size: 'default', shape: 'default', zoom: '1' },
       },
       fields: [
         { type: 'image', name: 'src', label: 'Image' },
         { type: 'string', name: 'alt', label: 'Image description' },
         { type: 'string', name: 'caption', label: 'Caption' },
-        { ...gridItemSizeField, label: 'Size (mixed layout only)' },
-        { ...shapeField, label: 'Shape (mixed layout only)' },
+        {
+          type: 'string',
+          name: 'size',
+          label: 'Size',
+          options: [
+            { label: 'Same as grid default', value: 'default' },
+            { label: 'A quarter of the row', value: '3' },
+            { label: 'A third', value: '4' },
+            { label: 'Half', value: '6' },
+            { label: 'Two thirds', value: '8' },
+            { label: 'Three quarters', value: '9' },
+            { label: 'Full width', value: '12' },
+          ],
+        },
+        {
+          type: 'string',
+          name: 'shape',
+          label: 'Shape',
+          options: [
+            { label: 'Same as grid default', value: 'default' },
+            { label: 'Fit (whole image shown)', value: 'fit' },
+            ...SHAPES,
+          ],
+        },
+        focusField,
+        zoomField,
       ],
     },
   ],

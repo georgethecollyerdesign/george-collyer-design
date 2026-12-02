@@ -109,18 +109,20 @@ img { display: block; max-width: 100%; height: auto; }
 .align-center { margin-left: auto; margin-right: auto; }
 .align-right { margin-left: auto; }
 .img-full.align-center, .img-full.align-right { margin-left: -50vw; }
-.shape-original { width: 100%; height: auto; }
-.shape-landscape { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.shape-wide { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
-.shape-portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.shape-square { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
-.shape-fit, .shape-framed { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
-.gallery { display: grid; gap: 48px 32px; }
-.cols-1 { grid-template-columns: minmax(0, 1fr); }
-.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
-.gallery.mixed { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px 32px; align-items: start; }
+.frame { width: 100%; overflow: hidden; position: relative; }
+.frame img { display: block; width: 100%; height: auto; }
+.frame .ph { width: 100%; aspect-ratio: 3 / 2; }
+.frame:not(.shape-original) img, .frame:not(.shape-original) .ph { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+.frame.shape-square { aspect-ratio: 1 / 1; }
+.frame.shape-standard { aspect-ratio: 4 / 3; }
+.frame.shape-landscape { aspect-ratio: 3 / 2; }
+.frame.shape-widescreen { aspect-ratio: 16 / 9; }
+.frame.shape-wide { aspect-ratio: 2 / 1; }
+.frame.shape-portrait { aspect-ratio: 4 / 5; }
+.frame.shape-tall { aspect-ratio: 2 / 3; }
+.frame.shape-fit, .frame.shape-framed { aspect-ratio: 4 / 3; }
+.frame.shape-fit img, .frame.shape-framed img { object-fit: contain; }
+.gallery { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px 32px; align-items: start; }
 .span-3 { grid-column: span 3; } .span-4 { grid-column: span 4; } .span-6 { grid-column: span 6; }
 .span-8 { grid-column: span 8; } .span-9 { grid-column: span 9; } .span-12 { grid-column: span 12; }
 
@@ -154,14 +156,13 @@ img { display: block; max-width: 100%; height: auto; }
 /* Phones: everything drops to one column */
 @media (max-width: 720px) {
   .header .brand.has-logo { width: 100%; justify-content: space-between; }
-  .grid2, .grid3, .cols-1, .cols-2, .cols-3 { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .text-image, .text-image.img-left { grid-template-columns: minmax(0, 1fr) !important; gap: 32px; }
-  .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .img-narrow, .img-large { max-width: 100%; }
   .img-xsmall { max-width: 50%; }
   .img-small { max-width: 60%; }
   .img-twoThirds { max-width: 100%; }
-  .gallery.mixed { gap: 32px 16px; }
+  .gallery { gap: 32px 16px; }
   .span-3, .span-4 { grid-column: span 6; }
   .span-6, .span-8, .span-9, .span-12 { grid-column: span 12; }
   .text-image.img-left .figure { order: 0; }
