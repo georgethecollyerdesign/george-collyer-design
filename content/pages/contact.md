@@ -9,11 +9,11 @@ blocks:
     _template: text
   - label: Contact Us.
     body: |
-      Email: george.collyer\@outlook.com
+      Email: [george.collyer@outlook.com](mailto:george.collyer@outlook.com)
 
       Phone: +44 7494 314 643
     _template: labelledText
-  - size: medium
+  - size: large
     line: false
     _template: spacer
   - title: Socials.
