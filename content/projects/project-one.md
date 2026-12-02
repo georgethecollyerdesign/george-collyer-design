@@ -7,10 +7,10 @@ year: '2026'
 hero: /uploads/Render-Final-Design.png
 thumbnailCrop: 46% 93%
 order: 1
-description: a
+description: ''
 blocks:
   - body: |
-      \[What the clients wanted, in a sentence or two.]
+      A generous living space to become the heart of the family home.
     style: statement
     width: narrow
     _template: text
