@@ -27,7 +27,8 @@ blocks:
         text: 'an in-person review of the initial design, with edits discussed and then translated into a second set of design drawings.'
       - title: 'Planning Submission:'
         text: the final drawings and any other documents required are collected and submitted for planning.
-      - {}
+      - title: 'Monitoring & Handover:'
+        text: 'the planning application is monitored and planning officers liaised with. Then, handover to structural engineers or builders following planning permission.'
     _template: steps
   - size: large
     line: false
