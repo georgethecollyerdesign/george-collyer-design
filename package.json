@@ -5,14 +5,13 @@
   "scripts": {
     "dev": "tinacms dev -c \"next dev\"",
     "build": "npm run build:site && npm run build:admin",
-    "build:site": "node scripts/make-icons.mjs && rm -rf .next/cache/fetch-cache && tinacms build --local --skip-cloud-checks -c \"NODE_ENV=production next build\"",
+    "build:site": "rm -rf .next/cache/fetch-cache && tinacms build --local --skip-cloud-checks -c \"NODE_ENV=production next build\"",
     "build:admin": "tinacms build --skip-cloud-checks && rm -rf out/admin && cp -r public/admin out/admin",
     "build-local": "tinacms build --local --skip-cloud-checks -c \"next build\""
   },
   "dependencies": {
     "image-size": "^2.3.0",
     "next": "15.5.28",
-    "pngjs": "^7.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "tinacms": "^3.15.2"
@@ -20,7 +19,6 @@
   "devDependencies": {
     "@tinacms/cli": "^4.0.5",
     "@types/node": "^22.18.12",
-    "@types/pngjs": "^6.0.5",
     "@types/react": "^18.3.26",
     "typescript": "^5.9.3"
   }

@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import './globals.css'
 import Nav from '@/components/Nav'
 import { getSettings } from '@/lib/data'
-import { logoLetterBounds } from '@/lib/logo'
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings()
@@ -11,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: 'Architectural design and planning for homes in Thames Ditton and across Elmbridge.',
     // Keep the site out of Google while it's under construction.
     robots: settings.underConstruction ? { index: false, follow: false } : undefined,
-    icons: settings.iconImage || settings.logo ? { icon: '/icon.png', apple: '/apple-icon.png' } : undefined,
+    icons: settings.logo ? { icon: settings.logo, apple: settings.logo } : undefined,
   }
 }
 
@@ -20,21 +19,11 @@ export async function generateMetadata(): Promise<Metadata> {
 const previewScript = `(function(){try{var p=new URLSearchParams(location.search);if(p.has('preview'))localStorage.setItem('gcd-preview','1');if(p.has('nopreview'))localStorage.removeItem('gcd-preview');if(window.self!==window.top||localStorage.getItem('gcd-preview')==='1'){document.documentElement.classList.add('uc-off')}}catch(e){}})();`
 
 // The name, followed by the logo if one has been uploaded in Site settings.
-// The logo is sized and placed so its lettering runs from the baseline to the top of the capitals.
 function Brand({ logo }: { logo?: string | null }) {
-  const { top, bottom } = logoLetterBounds(logo)
   return (
     <a className={logo ? 'brand has-logo' : 'brand'} href="/">
       <span>George Collyer Design</span>
-      {logo ? (
-        <img
-          className="logo"
-          src={logo}
-          alt=""
-          aria-hidden="true"
-          style={{ ['--lt' as any]: top.toFixed(4), ['--lb' as any]: bottom.toFixed(4) }}
-        />
-      ) : null}
+      {logo ? <img className="logo" src={logo} alt="" aria-hidden="true" /> : null}
     </a>
   )
 }
