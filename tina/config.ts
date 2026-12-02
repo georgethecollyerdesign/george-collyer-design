@@ -107,7 +107,12 @@ export default defineConfig({
             label: 'Holding page message',
             ui: { component: 'textarea' },
           },
-          { type: 'image', name: 'logo', label: 'Logo (shown after your name; also used as the browser tab icon). SVG or transparent PNG.' },
+          { type: 'image', name: 'logo', label: 'Logo (shown after your name). Transparent PNG.' },
+          {
+            type: 'image',
+            name: 'iconImage',
+            label: 'Browser tab icon (optional, e.g. a bolder version of the logo). Transparent PNG. Leave empty to use the logo.',
+          },
           { type: 'string', name: 'email', label: 'Email address' },
           { type: 'string', name: 'phone', label: 'Phone number' },
           { type: 'string', name: 'footerLine', label: 'Footer line' },

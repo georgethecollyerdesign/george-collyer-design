@@ -27,8 +27,17 @@ img { display: block; max-width: 100%; height: auto; }
 /* Header */
 .header { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px 40px; padding: 36px 0 32px; }
 .brand { font-family: var(--serif); font-size: 28px; letter-spacing: -0.01em; text-decoration: none; color: var(--ink); }
-.brand.has-logo { display: inline-flex; align-items: center; gap: 14px; }
-.brand .logo { height: 28px; width: auto; display: block; }
+.brand.has-logo { display: inline-flex; align-items: baseline; gap: 14px; }
+/* The logo's lettering spans the name's cap height: its image height is scaled up by the share of the
+   image the lettering fills, and it is lowered so the bottom of the lettering sits on the baseline. */
+.brand .logo {
+  --cap: 0.68em;
+  display: block; width: auto; flex: none;
+  height: calc(var(--cap) / (var(--lb, 1) - var(--lt, 0)));
+  position: relative;
+  top: calc(var(--cap) * (1 - var(--lb, 1)) / (var(--lb, 1) - var(--lt, 0)));
+}
+@supports (height: 1cap) { .brand .logo { --cap: 1cap; } }
 .nav { display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; }
 .nav a { text-decoration: none; color: var(--muted); }
 .nav a[aria-current='page'] { color: var(--accent); }
@@ -144,8 +153,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* Phones: everything drops to one column */
 @media (max-width: 720px) {
-  .header .brand.has-logo { padding-right: 44px; }
-  .header .brand .logo { position: absolute; top: 44px; right: 0; height: 28px; }
+  .header .brand.has-logo { width: 100%; justify-content: space-between; }
   .grid2, .grid3, .cols-1, .cols-2, .cols-3 { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .text-image, .text-image.img-left { grid-template-columns: minmax(0, 1fr) !important; gap: 32px; }
   .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -166,7 +174,6 @@ img { display: block; max-width: 100%; height: auto; }
 /* Under construction holding page (switched on in Site settings) */
 .holding { position: fixed; inset: 0; z-index: 1000; background: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: 36px var(--gutter) 40px; }
 .holding .brand { align-self: flex-start; }
-.holding .brand .logo { position: static; }
 .holding-body { max-width: 640px; }
 .holding-body p { margin: 0 0 16px; font-family: var(--serif); font-size: clamp(26px, 3.2vw, 40px); line-height: 1.2; letter-spacing: -0.01em; }
 .holding-body a { font-size: 15px; color: var(--muted); }
