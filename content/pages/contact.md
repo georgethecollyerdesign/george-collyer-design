@@ -18,7 +18,8 @@ blocks:
         url: george.collyer@outlook.com
       - label: Instagram
         url: 'https://www.instagram.com/georgecollyerdesign'
-      - {}
+      - label: LinkedIn
+        url: 'https://www.linkedin.com/in/george-collyer1'
     _template: links
 ---
 
