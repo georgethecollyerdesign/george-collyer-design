@@ -25,6 +25,9 @@ blocks:
         text: 'an in-person review of the existing drawings and conversation of the proposed design, followed by production of an initial set of design drawings.'
       - title: 'Design Iteration Two:'
         text: 'an in-person review of the initial design, with edits discussed and then translated into a second set of design drawings.'
+      - title: 'Planning Submission:'
+        text: the final drawings and any other documents required are collected and submitted for planning.
+      - {}
     _template: steps
   - size: large
     line: false
