@@ -29,5 +29,8 @@ blocks:
   - size: large
     line: false
     _template: spacer
+  - label: 'Testimonials '
+    body: ''
+    _template: labelledText
 ---
 
