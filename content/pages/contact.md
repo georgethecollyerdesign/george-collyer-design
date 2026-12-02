@@ -9,7 +9,15 @@ blocks:
     _template: text
   - label: Contact Us.
     body: |
-      george.collyer\@outlook.com
+      [george.collyer@outlook.com](mailto:george.collyer@outlook.com)
     _template: labelledText
+  - title: Contact Us.
+    layout: row
+    items:
+      - label: Email
+        url: george.collyer@outlook.com
+      - {}
+      - {}
+    _template: links
 ---
 
