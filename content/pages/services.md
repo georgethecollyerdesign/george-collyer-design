@@ -18,7 +18,7 @@ blocks:
   - label: How it works
     items:
       - title: 'Initial Consultation: '
-        text: 'An in-person conversation to view the property and discuss the project, followed by a fee proposal document.'
+        text: 'an in-person conversation to view the property and discuss the project, followed by a fee proposal document.'
       - title: 'Measured Survey: '
         text: measuring of the existing building and production of a set of existing drawings
       - title: 'Design Iteration One:'
@@ -28,7 +28,7 @@ blocks:
       - title: 'Planning Submission:'
         text: the final drawings and any other documents required are collected and submitted for planning.
       - title: 'Monitoring & Handover:'
-        text: 'the planning application is monitored and planning officers liaised with. Then, handover to structural engineers or builders following planning permission.'
+        text: 'the application is followed through to a decision, including liaising with the planning officer. Once approved, the drawings are handed over to the structural engineer or builder.'
     _template: steps
   - size: large
     line: false
