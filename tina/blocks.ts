@@ -261,6 +261,35 @@ export const contactFormBlock: Template = {
   ],
 }
 
+export const linksBlock: Template = {
+  name: 'links',
+  label: 'Links (e.g. socials)',
+  ui: { defaultItem: { title: 'Elsewhere', layout: 'row', items: [{ label: 'Instagram', url: 'https://instagram.com/' }] } },
+  fields: [
+    { type: 'string', name: 'title', label: 'Title (optional)' },
+    {
+      type: 'string',
+      name: 'layout',
+      label: 'Layout',
+      options: [
+        { label: 'In a row', value: 'row' },
+        { label: 'One per line', value: 'list' },
+      ],
+    },
+    {
+      type: 'object',
+      name: 'items',
+      label: 'Links',
+      list: true,
+      ui: { itemProps: (item: any) => ({ label: item?.label || 'Link' }) },
+      fields: [
+        { type: 'string', name: 'label', label: 'Text shown (e.g. Instagram)' },
+        { type: 'string', name: 'url', label: 'Web address (e.g. https://instagram.com/yourname)' },
+      ],
+    },
+  ],
+}
+
 export const spacerBlock: Template = {
   name: 'spacer',
   label: 'Space / divider line',
@@ -290,5 +319,6 @@ export const allBlocks: Template[] = [
   stepsBlock,
   projectGridBlock,
   contactFormBlock,
+  linksBlock,
   spacerBlock,
 ]

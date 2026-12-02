@@ -197,6 +197,29 @@ function Block({ block: b, projects, settings }: { block: any } & Ctx) {
         </div>
       )
 
+    case 'Links': {
+      const items = (b.items || []).filter((i: any) => i?.label)
+      const external = (url: string) => /^https?:\/\//.test(url)
+      const href = (url: string) => (url.includes('@') && !url.includes('/') && !url.startsWith('mailto:') ? `mailto:${url}` : url)
+      return (
+        <div className="links-block">
+          {b.title ? <h2 className="links-title" data-tina-field={tinaField(b, 'title')}>{b.title}</h2> : null}
+          <ul className={b.layout === 'list' ? 'links list' : 'links row'}>
+            {items.map((item: any, i: number) => (
+              <li key={i} data-tina-field={tinaField(item)}>
+                <a
+                  href={href(item.url || '#')}
+                  {...(external(item.url || '') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
     case 'Spacer':
       return (
         <div className={`space-${b.size || 'medium'}`} style={{ display: 'flex', alignItems: 'center' }}>

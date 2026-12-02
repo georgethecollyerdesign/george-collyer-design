@@ -172,3 +172,12 @@ html.uc-off .holding { display: none; }
 /* Editor-only preview of a project's grid card */
 .editor-preview { border: 1px dashed #b9c3bd; padding: 20px; margin-bottom: 40px; display: flex; flex-direction: column; gap: 12px; }
 .editor-preview-card { max-width: 560px; }
+
+/* Links block (e.g. socials) */
+.links-title { margin: 0 0 10px; font-size: 13px; font-weight: 400; color: var(--faint); }
+.links { list-style: none; margin: 0; padding: 0; }
+.links.row { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.links.list { display: flex; flex-direction: column; gap: 6px; }
+.links a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.links a:hover { text-decoration-color: var(--ink); }
+.rich a { text-decoration-color: var(--muted); text-underline-offset: 3px; }
