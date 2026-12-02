@@ -10,12 +10,23 @@ export async function generateMetadata(): Promise<Metadata> {
     description: 'Architectural design and planning for homes in Thames Ditton and across Elmbridge.',
     // Keep the site out of Google while it's under construction.
     robots: settings.underConstruction ? { index: false, follow: false } : undefined,
+    icons: settings.logo ? { icon: settings.logo, apple: settings.logo } : undefined,
   }
 }
 
 // Shows the real site inside the editor, or to anyone who has opened the site once with ?preview on the end.
 // ?nopreview switches that back off.
 const previewScript = `(function(){try{var p=new URLSearchParams(location.search);if(p.has('preview'))localStorage.setItem('gcd-preview','1');if(p.has('nopreview'))localStorage.removeItem('gcd-preview');if(window.self!==window.top||localStorage.getItem('gcd-preview')==='1'){document.documentElement.classList.add('uc-off')}}catch(e){}})();`
+
+// The name, followed by the logo if one has been uploaded in Site settings.
+function Brand({ logo }: { logo?: string | null }) {
+  return (
+    <a className={logo ? 'brand has-logo' : 'brand'} href="/">
+      <span>George Collyer Design</span>
+      {logo ? <img className="logo" src={logo} alt="" aria-hidden="true" /> : null}
+    </a>
+  )
+}
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings()
@@ -33,7 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         {settings.underConstruction ? (
           <section className="holding" aria-label="Under construction">
-            <a className="brand" href="/">George Collyer Design</a>
+            <Brand logo={settings.logo} />
             <div className="holding-body">
               <p>{settings.constructionMessage || 'New website coming soon.'}</p>
               {settings.email ? <a href={`mailto:${settings.email}`}>{settings.email}</a> : null}
@@ -44,7 +55,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <div className="site">
           <div className="wrap">
             <header className="header">
-              <a className="brand" href="/">George Collyer Design</a>
+              <Brand logo={settings.logo} />
               <Nav />
             </header>
           </div>
