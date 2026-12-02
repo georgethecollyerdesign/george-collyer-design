@@ -17,12 +17,12 @@ blocks:
     _template: spacer
   - label: How it works
     items:
-      - title: 'Initial Consultation '
+      - title: 'Initial Consultation: '
         text: 'An in-person conversation to view the property and discuss the project, followed by a fee proposal document.'
       - title: 'Measured Survey: '
         text: measuring of the existing building and production of a set of existing drawings
-      - title: '[Step three]'
-        text: '[A line about this step.]'
+      - title: 'Design Iteration One:'
+        text: 'an in-person review of the existing drawings and conversation of the proposed design, followed by production of an initial set of design drawings.'
       - title: '[Step four]'
         text: '[A line about this step.]'
     _template: steps
