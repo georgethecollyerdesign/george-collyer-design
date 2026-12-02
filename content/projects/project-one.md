@@ -5,7 +5,7 @@ location: Thames Ditton
 status: Planning submitted
 year: '2026'
 order: 1
-description: ''
+description: a
 blocks:
   - body: |
       \[What the clients wanted, in a sentence or two.]
