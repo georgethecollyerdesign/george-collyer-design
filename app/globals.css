@@ -71,7 +71,8 @@ img { display: block; max-width: 100%; height: auto; }
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; }
 
 .card { display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: var(--ink); }
-.card img, .card .ph { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+.card .thumb { aspect-ratio: 1 / 1; overflow: hidden; background: var(--placeholder); }
+.card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .card-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .card-title { font-family: var(--serif); font-size: 21px; }
 .small { font-size: 13px; color: var(--muted); }
@@ -120,7 +121,9 @@ img { display: block; max-width: 100%; height: auto; }
 .meta dt { color: var(--faint); grid-row: 1; }
 .meta dd { margin: 0; grid-row: 2; }
 .project-hero { margin-bottom: 72px; }
-.project-hero img, .project-hero .ph { aspect-ratio: 2 / 1; object-fit: cover; width: 100%; }
+.project-hero { align-items: flex-start; }
+.project-hero img { width: auto; max-width: 100%; height: auto; max-height: 85vh; align-self: flex-start; }
+.project-hero .ph { aspect-ratio: 2 / 1; width: 100%; }
 
 /* Contact form */
 .contact { display: flex; flex-wrap: wrap; gap: 48px 64px; }

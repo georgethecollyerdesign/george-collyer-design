@@ -14,6 +14,8 @@ export function toCards(data: any): ProjectCard[] {
       location: n.location,
       status: n.status,
       thumbnail: n.thumbnail || n.hero || null,
+      crop: n.thumbnailCrop || '50% 50%',
+      zoom: parseFloat(n.thumbnailZoom || '1') || 1,
       order: typeof n.order === 'number' ? n.order : 999,
     }))
     .sort((a: any, b: any) => a.order - b.order)

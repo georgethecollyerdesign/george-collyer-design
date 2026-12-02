@@ -1,5 +1,6 @@
 import { defineConfig } from 'tinacms'
 import { allBlocks } from './blocks'
+import { CropPicker } from './cropPicker'
 
 const blocksField = {
   type: 'object' as const,
@@ -60,8 +61,29 @@ export default defineConfig({
             options: ['Planning submitted', 'Planning approved', 'On site', 'Completed', 'Concept'],
           },
           { type: 'string', name: 'year', label: 'Year' },
-          { type: 'image', name: 'thumbnail', label: 'Thumbnail (shown in the project grid)' },
-          { type: 'image', name: 'hero', label: 'Main image at the top of the project page' },
+          { type: 'image', name: 'hero', label: 'Main image at the top of the project page (any shape)' },
+          {
+            type: 'image',
+            name: 'thumbnail',
+            label: 'Different image for the Projects page (optional — leave empty to use the main image)',
+          },
+          {
+            type: 'string',
+            name: 'thumbnailCrop',
+            label: 'Square crop for the Projects page',
+            ui: { component: CropPicker as any },
+          },
+          {
+            type: 'string',
+            name: 'thumbnailZoom',
+            label: 'Crop zoom',
+            options: [
+              { label: 'None — as large a square as fits', value: '1' },
+              { label: 'A little', value: '1.25' },
+              { label: 'More', value: '1.5' },
+              { label: 'Close', value: '2' },
+            ],
+          },
           { type: 'number', name: 'order', label: 'Position in the grid (1 = first)' },
           { type: 'string', name: 'description', label: 'Short description for Google', ui: { component: 'textarea' } },
           blocksField,

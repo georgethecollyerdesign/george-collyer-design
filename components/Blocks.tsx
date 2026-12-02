@@ -10,6 +10,8 @@ export type ProjectCard = {
   location?: string | null
   status?: string | null
   thumbnail?: string | null
+  crop?: string | null
+  zoom?: number | null
 }
 
 export type SiteSettings = { email?: string | null; phone?: string | null }
@@ -37,11 +39,19 @@ export function Blocks({ blocks, projects = [], settings = {} }: { blocks?: any[
 export function ProjectCardView({ p, fields }: { p: ProjectCard; fields?: any }) {
   return (
     <a className="card" href={`/projects/${p.slug}/`}>
-      {p.thumbnail ? (
-        <img src={p.thumbnail} alt="" data-tina-field={fields ? tinaField(fields, 'thumbnail') : undefined} />
-      ) : (
-        <div className="ph" aria-hidden="true" data-tina-field={fields ? tinaField(fields, 'thumbnail') : undefined} />
-      )}
+      <div className="thumb" data-tina-field={fields ? tinaField(fields, 'thumbnailCrop') : undefined}>
+        {p.thumbnail ? (
+          <img
+            src={p.thumbnail}
+            alt=""
+            style={{
+              objectPosition: p.crop || '50% 50%',
+              transform: p.zoom && p.zoom !== 1 ? `scale(${p.zoom})` : undefined,
+              transformOrigin: p.crop || '50% 50%',
+            }}
+          />
+        ) : null}
+      </div>
       <div className="card-meta">
         <div>
           <div className="card-title" data-tina-field={fields ? tinaField(fields, 'title') : undefined}>{p.title}</div>

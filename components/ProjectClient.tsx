@@ -20,7 +20,7 @@ export default function ProjectClient(props: { query: string; variables: any; da
       {inEditor ? (
         <div className="editor-preview">
           <div className="small">How this project appears on the Projects page (only shown in the editor)</div>
-          <div className="editor-preview-card">
+          <div className="editor-preview-card" style={{ maxWidth: 340 }}>
             <ProjectCardView
               fields={p}
               p={{
@@ -30,6 +30,8 @@ export default function ProjectClient(props: { query: string; variables: any; da
                 location: p.location,
                 status: p.status,
                 thumbnail: p.thumbnail || p.hero || null,
+                crop: p.thumbnailCrop || '50% 50%',
+                zoom: parseFloat(p.thumbnailZoom || '1') || 1,
               }}
             />
           </div>
