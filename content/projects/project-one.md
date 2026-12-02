@@ -31,7 +31,8 @@ blocks:
         caption: Proposed Rear Elevation
         shape: square
     _template: gallery
-  - caption: Proposed Ground Floor Plan
+  - src: /uploads/Plan-2.png
+    caption: Proposed Ground Floor Plan
     width: standard
     align: left
     shape: original
