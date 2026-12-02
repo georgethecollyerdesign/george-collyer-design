@@ -13,6 +13,9 @@ blocks:
 
       Phone: +44 7494 314 643
     _template: labelledText
+  - size: medium
+    line: false
+    _template: spacer
   - title: Socials.
     layout: row
     items:
