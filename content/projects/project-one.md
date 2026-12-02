@@ -5,6 +5,7 @@ location: Thames Ditton
 status: Planning submitted
 year: '2026'
 hero: /uploads/Render-Final-Design.png
+thumbnailCrop: 46% 93%
 order: 1
 description: a
 blocks:
