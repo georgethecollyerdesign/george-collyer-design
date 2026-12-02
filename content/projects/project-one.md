@@ -24,9 +24,10 @@ blocks:
   - title: Drawings
     columns: '2'
     items:
-      - caption: '[Drawing title]'
-      - src: /uploads/Proposed-Rear-Elevation-1to50.png
-        caption: Rear Proposed Elevation
+      - src: /uploads/Existing-Rears-Elevation-1to50.png
+        caption: Existing Rear Elevation
+      - src: /uploads/Proposed-Rears-Elevation-1to50.png
+        caption: Proposed Rear Elevation
         shape: original
     _template: gallery
 ---
