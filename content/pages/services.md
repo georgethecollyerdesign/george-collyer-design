@@ -23,8 +23,8 @@ blocks:
         text: measuring of the existing building and production of a set of existing drawings
       - title: 'Design Iteration One:'
         text: 'an in-person review of the existing drawings and conversation of the proposed design, followed by production of an initial set of design drawings.'
-      - title: '[Step four]'
-        text: '[A line about this step.]'
+      - title: 'Design Iteration Two:'
+        text: 'an in-person review of the initial design, with edits discussed and then translated into a second set of design drawings.'
     _template: steps
   - size: large
     line: false
