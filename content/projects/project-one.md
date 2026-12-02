@@ -7,7 +7,7 @@ year: '2026'
 hero: /uploads/Render-Final-Design.png
 thumbnailCrop: 46% 93%
 order: 1
-description: ''
+description: 'Single storey rear extension to a 1930s house in Thames Ditton, designed and submitted for planning by George Collyer Design.'
 blocks:
   - body: |
       A generous living space to become the heart of the family home.
