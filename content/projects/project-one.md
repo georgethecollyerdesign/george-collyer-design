@@ -4,8 +4,6 @@ projectType: Single storey rear extension
 location: Thames Ditton
 status: Planning submitted
 year: '2026'
-thumbnail: /uploads/Untitled-1.png
-hero: /uploads/Untitled-1.png
 order: 1
 description: ''
 blocks:
