@@ -34,6 +34,25 @@ export function Blocks({ blocks, projects = [], settings = {} }: { blocks?: any[
   )
 }
 
+export function ProjectCardView({ p, fields }: { p: ProjectCard; fields?: any }) {
+  return (
+    <a className="card" href={`/projects/${p.slug}/`}>
+      {p.thumbnail ? (
+        <img src={p.thumbnail} alt="" data-tina-field={fields ? tinaField(fields, 'thumbnail') : undefined} />
+      ) : (
+        <div className="ph" aria-hidden="true" data-tina-field={fields ? tinaField(fields, 'thumbnail') : undefined} />
+      )}
+      <div className="card-meta">
+        <div>
+          <div className="card-title" data-tina-field={fields ? tinaField(fields, 'title') : undefined}>{p.title}</div>
+          <div className="small">{[p.projectType, p.location].filter(Boolean).join(' — ')}</div>
+        </div>
+        {p.status ? <span className="tag">{p.status}</span> : null}
+      </div>
+    </a>
+  )
+}
+
 function Img({ src, alt, data, field, shape }: { src?: string | null; alt?: string | null; data: any; field: string; shape?: string | null }) {
   const cls = `shape-${shape || 'original'}`
   return src ? (
@@ -139,16 +158,7 @@ function Block({ block: b, projects, settings }: { block: any } & Ctx) {
       return (
         <div className="grid2">
           {projects.map((p) => (
-            <a className="card" href={`/projects/${p.slug}/`} key={p.slug}>
-              {p.thumbnail ? <img src={p.thumbnail} alt="" /> : <div className="ph" aria-hidden="true" />}
-              <div className="card-meta">
-                <div>
-                  <div className="card-title">{p.title}</div>
-                  <div className="small">{[p.projectType, p.location].filter(Boolean).join(' — ')}</div>
-                </div>
-                {p.status ? <span className="tag">{p.status}</span> : null}
-              </div>
-            </a>
+            <ProjectCardView key={p.slug} p={p} />
           ))}
         </div>
       )

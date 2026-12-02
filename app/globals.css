@@ -114,7 +114,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* Project page */
 .project-head { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; justify-content: space-between; padding: 8px 0 40px; }
-.project-head h1 { margin: 6px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.015em; }
+.project-head h1 { margin: 8px 0 0; font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.25; letter-spacing: 0; }
 .back { font-size: 13px; color: var(--muted); text-decoration: none; }
 .meta { margin: 0; display: grid; grid-template-columns: repeat(4, auto); gap: 4px 40px; font-size: 13px; }
 .meta dt { color: var(--faint); grid-row: 1; }
@@ -160,3 +160,7 @@ img { display: block; max-width: 100%; height: auto; }
 .holding-foot { font-size: 12px; color: var(--faint); }
 html.uc-on:not(.uc-off) body { overflow: hidden; }
 html.uc-off .holding { display: none; }
+
+/* Editor-only preview of a project's grid card */
+.editor-preview { border: 1px dashed #b9c3bd; padding: 20px; margin-bottom: 40px; display: flex; flex-direction: column; gap: 12px; }
+.editor-preview-card { max-width: 560px; }

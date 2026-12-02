@@ -1,10 +1,14 @@
 'use client'
+import { useEffect, useState } from 'react'
 import { tinaField, useTina } from 'tinacms/dist/react'
-import { Blocks, SiteSettings } from './Blocks'
+import { Blocks, ProjectCardView, SiteSettings } from './Blocks'
 
 export default function ProjectClient(props: { query: string; variables: any; data: any; settings: SiteSettings }) {
   const { data } = useTina({ query: props.query, variables: props.variables, data: props.data })
   const p = data.project
+  // Only true inside the editor, where the site is shown in a frame.
+  const [inEditor, setInEditor] = useState(false)
+  useEffect(() => setInEditor(window.self !== window.top), [])
   const meta: [string, string, any][] = [
     ['Type', 'projectType', p.projectType],
     ['Location', 'location', p.location],
@@ -13,6 +17,24 @@ export default function ProjectClient(props: { query: string; variables: any; da
   ]
   return (
     <>
+      {inEditor ? (
+        <div className="editor-preview">
+          <div className="small">How this project appears on the Projects page (only shown in the editor)</div>
+          <div className="editor-preview-card">
+            <ProjectCardView
+              fields={p}
+              p={{
+                slug: p._sys?.filename || '',
+                title: p.title,
+                projectType: p.projectType,
+                location: p.location,
+                status: p.status,
+                thumbnail: p.thumbnail || p.hero || null,
+              }}
+            />
+          </div>
+        </div>
+      ) : null}
       <div className="project-head">
         <div>
           <a className="back" href="/">← Projects</a>

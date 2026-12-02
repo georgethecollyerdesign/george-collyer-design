@@ -1,6 +1,6 @@
 import client from '@/tina/__generated__/client'
 import PageClient from '@/components/PageClient'
-import { getProjects, getSettings } from '@/lib/data'
+import { getProjectsQuery, getSettings } from '@/lib/data'
 import type { Metadata } from 'next'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -9,9 +9,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const [res, projects, settings] = await Promise.all([
+  const [res, projectsQuery, settings] = await Promise.all([
     client.queries.page({ relativePath: 'home.md' }),
-    getProjects(),
+    getProjectsQuery(),
     getSettings(),
   ])
   return (
@@ -19,7 +19,7 @@ export default async function Home() {
       query={res.query}
       variables={res.variables}
       data={res.data}
-      projects={projects}
+      projectsQuery={projectsQuery}
       settings={settings}
       hiddenHeading="Architectural design and planning for homes in Thames Ditton and across Elmbridge"
     />

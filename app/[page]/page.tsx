@@ -1,6 +1,6 @@
 import client from '@/tina/__generated__/client'
 import PageClient from '@/components/PageClient'
-import { getProjects, getSettings } from '@/lib/data'
+import { getProjectsQuery, getSettings } from '@/lib/data'
 import type { Metadata } from 'next'
 
 type Params = { params: Promise<{ page: string }> }
@@ -21,10 +21,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function Page({ params }: Params) {
   const { page } = await params
-  const [res, projects, settings] = await Promise.all([
+  const [res, projectsQuery, settings] = await Promise.all([
     client.queries.page({ relativePath: `${page}.md` }),
-    getProjects(),
+    getProjectsQuery(),
     getSettings(),
   ])
-  return <PageClient query={res.query} variables={res.variables} data={res.data} projects={projects} settings={settings} />
+  return <PageClient query={res.query} variables={res.variables} data={res.data} projectsQuery={projectsQuery} settings={settings} />
 }
