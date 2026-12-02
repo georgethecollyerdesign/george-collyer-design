@@ -41,15 +41,7 @@ export function ProjectCardView({ p, fields }: { p: ProjectCard; fields?: any })
     <a className="card" href={`/projects/${p.slug}/`}>
       <div className="thumb" data-tina-field={fields ? tinaField(fields, 'thumbnailCrop') : undefined}>
         {p.thumbnail ? (
-          <img
-            src={p.thumbnail}
-            alt=""
-            style={{
-              objectPosition: p.crop || '50% 50%',
-              transform: p.zoom && p.zoom !== 1 ? `scale(${p.zoom})` : undefined,
-              transformOrigin: p.crop || '50% 50%',
-            }}
-          />
+          <CropImg src={p.thumbnail} alt="" ratio={1} focus={p.crop} zoom={p.zoom} />
         ) : null}
       </div>
       <div className="card-meta">
@@ -63,19 +55,69 @@ export function ProjectCardView({ p, fields }: { p: ProjectCard; fields?: any })
   )
 }
 
+const RATIOS: Record<string, number> = {
+  square: 1, standard: 4 / 3, landscape: 3 / 2, widescreen: 16 / 9, wide: 2, portrait: 4 / 5, tall: 2 / 3, fit: 4 / 3, framed: 4 / 3,
+}
+
+// Draws an image cropped (or fitted) into its frame by sizing it directly, rather than with
+// object-fit/transform. Browsers shrink big images much more cleanly this way, so fine drawing
+// lines stay smooth instead of breaking up.
+function CropImg({
+  src, alt, ratio, focus, zoom, fit, onRatio,
+}: { src: string; alt?: string | null; ratio?: number; focus?: string | null; zoom?: string | number | null; fit?: boolean; onRatio?: (r: number) => void }) {
+  const ref = React.useRef<HTMLImageElement>(null)
+  const [nr, setNr] = React.useState<number | null>(null)
+  const measure = React.useCallback(() => {
+    const el = ref.current
+    if (el && el.complete && el.naturalWidth && el.naturalHeight) {
+      const r = el.naturalWidth / el.naturalHeight
+      setNr(r)
+      onRatio?.(r)
+    }
+  }, [onRatio])
+  React.useEffect(() => { setNr(null); measure() }, [src, measure])
+
+  const z = parseFloat(String(zoom ?? '1')) || 1
+  const [fxs, fys] = String(focus || '50% 50%').split(' ')
+  const fx = Math.min(100, Math.max(0, parseFloat(fxs) || 0)) / 100
+  const fy = Math.min(100, Math.max(0, parseFloat(fys ?? fxs) || 0)) / 100
+  const R = ratio || nr
+
+  let style: React.CSSProperties
+  if (nr && R) {
+    // Image size as a fraction of the frame: fill one side exactly, the other overflows (crop) or falls short (fit).
+    const wider = nr / R >= 1
+    let w = fit ? (wider ? 1 : nr / R) : (wider ? nr / R : 1)
+    let h = fit ? (wider ? R / nr : 1) : (wider ? 1 : R / nr)
+    w *= z
+    h *= z
+    style = {
+      position: 'absolute', maxWidth: 'none', objectFit: 'fill',
+      width: `${w * 100}%`, height: `${h * 100}%`,
+      left: `${(1 - w) * fx * 100}%`, top: `${(1 - h) * fy * 100}%`,
+    }
+  } else {
+    // Before the image has loaded: the plain CSS version.
+    style = { objectPosition: `${fx * 100}% ${fy * 100}%` }
+  }
+  return <img ref={ref} src={src} alt={alt || ''} style={style} onLoad={measure} />
+}
+
 // An image inside a frame of the chosen shape, cropped around the chosen point and zoomed if asked.
 function Img({
   src, alt, data, field, shape, focus, zoom,
 }: { src?: string | null; alt?: string | null; data: any; field: string; shape?: string | null; focus?: string | null; zoom?: string | number | null }) {
-  const z = parseFloat(String(zoom ?? '1')) || 1
-  const pos = focus || '50% 50%'
+  const sh = shape || 'original'
+  const [own, setOwn] = React.useState<number | null>(null)
+  // "As uploaded" frames take the image's own proportions once it has loaded.
+  const frameStyle = sh === 'original' && own ? { aspectRatio: String(own) } : undefined
   return (
-    <div className={`frame shape-${shape || 'original'}`} data-tina-field={tinaField(data, field)}>
+    <div className={`frame shape-${sh}`} style={frameStyle} data-tina-field={tinaField(data, field)}>
       {src ? (
-        <img
-          src={src}
-          alt={alt || ''}
-          style={{ objectPosition: pos, transform: z !== 1 ? `scale(${z})` : undefined, transformOrigin: pos }}
+        <CropImg
+          src={src} alt={alt} ratio={RATIOS[sh]} focus={focus} zoom={zoom}
+          fit={sh === 'fit' || sh === 'framed'}
+          onRatio={sh === 'original' ? setOwn : undefined}
         />
       ) : (
         <div className="ph" aria-hidden="true" />
