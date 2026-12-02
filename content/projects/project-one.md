@@ -26,9 +26,14 @@ blocks:
     items:
       - src: /uploads/Existing-Rears-Elevation-1to50.png
         caption: Existing Rear Elevation
+        shape: square
       - src: /uploads/Proposed-Rears-Elevation-1to50.png
         caption: Proposed Rear Elevation
-        shape: original
+        shape: square
     _template: gallery
+  - width: standard
+    align: left
+    shape: original
+    _template: image
 ---
 
