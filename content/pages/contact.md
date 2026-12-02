@@ -16,7 +16,8 @@ blocks:
     items:
       - label: Email
         url: george.collyer@outlook.com
-      - {}
+      - label: Instagram
+        url: 'https://www.instagram.com/georgecollyerdesign'
       - {}
     _template: links
 ---
