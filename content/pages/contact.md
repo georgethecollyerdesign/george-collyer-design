@@ -15,7 +15,7 @@ blocks:
     _template: spacer
   - label: Contact Us.
     body: |
-      Email: [george.collyer@outlook.com](mailto:george.collyer@outlook.com)
+      Email: studio\@georgecollyerdesign.co.uk
 
       Phone: +44 7494 314 643
     _template: labelledText
