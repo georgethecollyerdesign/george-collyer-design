@@ -96,6 +96,7 @@ img { display: block; max-width: 100%; height: auto; }
 .steps .t { font-weight: 500; }
 
 .space-small { height: 24px; } .space-medium { height: 56px; } .space-large { height: 104px; }
+.lined { border-top: 1px solid var(--line); padding-top: 24px; }
 .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
 
 /* Image sizes, positions and shapes (chosen per image in the editor) */

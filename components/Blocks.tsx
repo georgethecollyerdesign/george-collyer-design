@@ -129,10 +129,13 @@ function Img({
 function Block({ block: b, projects, settings }: { block: any } & Ctx) {
   switch (kind(b)) {
     case 'Heading':
-      return b.size === 'small' ? (
-        <h2 className="h-small" data-tina-field={tinaField(b, 'text')}>{b.text}</h2>
-      ) : (
-        <h2 className="h-large" data-tina-field={tinaField(b, 'text')}>{b.text}</h2>
+      return (
+        <h2
+          className={`${b.size === 'small' ? 'h-small' : 'h-large'}${b.line ? ' lined' : ''}`}
+          data-tina-field={tinaField(b, 'text')}
+        >
+          {b.text}
+        </h2>
       )
 
     case 'Text':
@@ -182,7 +185,7 @@ function Block({ block: b, projects, settings }: { block: any } & Ctx) {
       return (
         <section>
           {b.title ? (
-            <h2 className="h-small" style={{ borderTop: '1px solid var(--line)', paddingTop: 24, marginBottom: 28 }} data-tina-field={tinaField(b, 'title')}>
+            <h2 className={`h-small${b.line ? ' lined' : ''}`} style={{ marginBottom: 28 }} data-tina-field={tinaField(b, 'title')}>
               {b.title}
             </h2>
           ) : null}

@@ -111,6 +111,7 @@ export const headingBlock: Template = {
         { label: 'Small', value: 'small' },
       ],
     },
+    { type: 'boolean', name: 'line', label: 'Thin line above' },
   ],
 }
 
@@ -199,6 +200,7 @@ export const galleryBlock: Template = {
   ui: { defaultItem: { columns: '2', shape: 'fit' } },
   fields: [
     { type: 'string', name: 'title', label: 'Title (optional)' },
+    { type: 'boolean', name: 'line', label: 'Thin line above title' },
     // Older setting kept so existing grids still load; sizes now always apply.
     { type: 'string', name: 'layout', label: 'Layout', ui: { component: () => null } },
     {
