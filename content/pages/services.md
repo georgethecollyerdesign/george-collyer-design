@@ -4,13 +4,17 @@ description: 'Extensions, loft conversions, alterations and planning application
 blocks:
   - label: Services
     body: |
-      \[A sentence about what you do and how you work.]
+      Design and planning for homes in Elmbridge and the surrounding area, from first conversation through to a decision from the council.
 
-      **\[Service one]**
-      \[One line describing it.]
+      **Extensions:** rear, side and wraparound extensions, single and two storey.
 
-      **\[Service two]**
-      \[One line describing it.]
+      **Loft conversions:** dormers, hip-to-gable and roof alterations.
+
+      **Internal reconfiguration:** rethinking how an existing house is laid out and used.
+
+      **Outbuildings:** garden rooms, studios and annexes.
+
+      **Planning applications:** drawings, supporting documents and submission, handled on the client's behalf.
     _template: labelledText
   - size: large
     line: false
