@@ -37,8 +37,5 @@ blocks:
   - size: medium
     line: false
     _template: spacer
-  - label: 'Testimonials '
-    body: ''
-    _template: labelledText
 ---
 
