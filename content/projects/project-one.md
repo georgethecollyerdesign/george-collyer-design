@@ -22,6 +22,7 @@ blocks:
     width: narrow
     _template: text
   - title: Drawings
+    line: true
     columns: '2'
     items:
       - src: /uploads/Existing-Rears-Elevation-1to50.png
