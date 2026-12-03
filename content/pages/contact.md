@@ -7,15 +7,15 @@ blocks:
     style: statement
     width: standard
     _template: text
+  - size: medium
+    line: false
+    _template: spacer
   - label: Contact Us.
     body: |
       Email: [george.collyer@outlook.com](mailto:george.collyer@outlook.com)
 
       Phone: +44 7494 314 643
     _template: labelledText
-  - size: medium
-    line: false
-    _template: spacer
   - size: small
     line: true
     _template: spacer
