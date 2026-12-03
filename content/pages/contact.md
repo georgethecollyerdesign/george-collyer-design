@@ -13,7 +13,7 @@ blocks:
   - size: large
     line: false
     _template: spacer
-  - label: Contact Us.
+  - label: Contact Us
     body: |
       Email: studio\@georgecollyerdesign.co.uk
 
@@ -22,7 +22,7 @@ blocks:
   - size: small
     line: true
     _template: spacer
-  - title: Socials.
+  - title: Socials
     layout: row
     items:
       - label: Email
