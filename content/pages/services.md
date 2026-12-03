@@ -8,13 +8,13 @@ blocks:
 
       **Extensions:** rear, side and wraparound extensions, single and two storey.
 
-      **Loft conversions:** dormers, hip-to-gable and roof alterations.
+      **Loft Conversions:** dormers, hip-to-gable and roof alterations.
 
-      **Internal reconfiguration:** rethinking how an existing house is laid out and used.
+      **Internal Reconfiguration:** rethinking how an existing house is laid out and used.
 
       **Outbuildings:** garden rooms, studios and annexes.
 
-      **Planning applications:** drawings, supporting documents and submission, handled on the client's behalf.
+      **Planning Applications:** drawings, supporting documents and submission, handled on the client's behalf.
     _template: labelledText
   - size: medium
     line: false
