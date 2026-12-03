@@ -16,7 +16,7 @@ blocks:
 
       **Planning applications:** drawings, supporting documents and submission, handled on the client's behalf.
     _template: labelledText
-  - size: large
+  - size: medium
     line: false
     _template: spacer
   - label: How it works
@@ -34,7 +34,7 @@ blocks:
       - title: 'Monitoring & Handover:'
         text: 'the application is followed through to a decision, including liaising with the planning officer. Once approved, the drawings are handed over to the structural engineer or builder.'
     _template: steps
-  - size: large
+  - size: medium
     line: false
     _template: spacer
   - label: 'Testimonials '
