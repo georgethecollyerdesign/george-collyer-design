@@ -7,6 +7,9 @@ blocks:
     style: statement
     width: standard
     _template: text
+  - size: large
+    line: false
+    _template: spacer
   - size: medium
     line: false
     _template: spacer
