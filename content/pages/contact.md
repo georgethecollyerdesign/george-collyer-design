@@ -10,7 +10,7 @@ blocks:
   - size: large
     line: false
     _template: spacer
-  - size: medium
+  - size: large
     line: false
     _template: spacer
   - label: Contact Us.
