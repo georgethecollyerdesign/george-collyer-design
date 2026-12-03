@@ -34,8 +34,5 @@ blocks:
       - title: 'Monitoring & Handover:'
         text: 'the application is followed through to a decision, including liaising with the planning officer. Once approved, the drawings are handed over to the structural engineer or builder.'
     _template: steps
-  - size: medium
-    line: false
-    _template: spacer
 ---
 
