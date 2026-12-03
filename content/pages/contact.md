@@ -26,7 +26,7 @@ blocks:
     layout: row
     items:
       - label: Email
-        url: george.collyer@outlook.com
+        url: studio@georgecollyerdesign.co.uk
       - label: Instagram
         url: 'https://www.instagram.com/georgecollyerdesign'
       - label: LinkedIn
