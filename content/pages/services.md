@@ -34,5 +34,12 @@ blocks:
       - title: 'Monitoring & Handover:'
         text: 'the application is followed through to a decision, including liaising with the planning officer. Once approved, the drawings are handed over to the structural engineer or builder.'
     _template: steps
+  - size: medium
+    line: false
+    _template: spacer
+  - label: Testimonials
+    body: |
+      "George took our ideas for the ground floor extension and provided great feedback and alternative suggestions based on his architectural expertise. His drawings really helped us visualize the options and highlight details we hadn't fully considered. Once we settled on a final design, George managed the planning application submission and proactively anticipated additional information the council might require based on previous applications."
+    _template: labelledText
 ---
 
